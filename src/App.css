@@ -1,0 +1,204 @@
+/* ===== General Styles ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7f8;
+  color: #333;
+}
+
+/* ===== Home Page ===== */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full viewport height */
+  width: 100vw;  /* full viewport width */
+  background: linear-gradient(to right, #56ccf2, #2f80ed);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.home-content .title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.home-content .quote {
+  font-size: 1.5rem;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.home-content .desc {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.home-buttons button {
+  background-color: white;
+  color: #2f80ed;
+  margin: 0 10px;
+}
+
+.home-buttons button:hover {
+  background-color: #f0f0f0;
+}
+
+/* ===== Auth Pages (Login/Register) ===== */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full height */
+  width: 100vw;  /* full width */
+  background: linear-gradient(to right, #56ccf2, #2f80ed);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+  color: #2f80ed;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.auth-card input:focus {
+  border-color: #2f80ed;
+  box-shadow: 0 0 5px rgba(47, 128, 237, 0.3);
+}
+
+.auth-card button {
+  width: 100%;
+  background-color: #2f80ed;
+  color: white;
+  margin-top: 20px;
+}
+
+.auth-card button:hover {
+  background-color: #1565c0;
+}
+
+/* ===== Dashboard ===== */
+.container {
+  display: flex;
+  height: 100vh; /* full height */
+  width: 100vw;  /* full width */
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #2f80ed;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.nav-links a {
+  display: block;
+  padding: 12px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #1565c0;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #f4f7f8;
+  overflow-y: auto;
+}
+
+.header.dashboard-header {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 25px;
+}
+
+.cards-grid .card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.cards-grid .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.cards-grid .card img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 15px;
+}
+
+.cards-grid .card p {
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .main-content {
+    padding: 20px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
