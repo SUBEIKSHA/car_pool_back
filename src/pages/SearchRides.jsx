@@ -1,57 +1,77 @@
-import { useState } from "react";
-import { searchRides } from "../api/ride.js";
+import React, { useState } from "react";
 
-export default function SearchRides() {
-  const [form, setForm] = useState({ start: "", end: "", date: "" });
-  const [results, setResults] = useState([]);
-  const [message, setMessage] = useState("");
+function SearchRides() {
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [date, setDate] = useState("");
+  const [rides, setRides] = useState([]);
+  const [error, setError] = useState("");
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const token = localStorage.getItem("token");
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
+  const handleSearch = async () => {
     try {
-      const data = await searchRides(form);
-      setResults(data);
-      if (data.length === 0) setMessage("No rides found");
-      else setMessage("");
+      const response = await fetch(
+        `http://localhost:8081/api/rides/search?start=${start}&end=${end}&date=${date}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("Fetched rides:", data); // debug
+      setRides(data);
+      setError("");
     } catch (err) {
-      setMessage(err.message || "Error searching rides");
+      console.error("Failed to fetch rides:", err);
+      setError("Failed to fetch rides. Please try again.");
+      setRides([]);
     }
   };
 
   return (
-    <div className="ride-container">
-      <h2>Search Rides</h2>
-      <form onSubmit={handleSearch}>
-        <input type="text" name="start" placeholder="Start Location" value={form.start} onChange={handleChange} />
-        <input type="text" name="end" placeholder="End Location" value={form.end} onChange={handleChange} />
-        <input type="date" name="date" value={form.date} onChange={handleChange} />
-        <button type="submit">Search</button>
-      </form>
-      {message && <p>{message}</p>}
-      {results.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>Start</th>
-              <th>End</th>
-              <th>Date</th>
-              <th>Seats</th>
-            </tr>
-          </thead>
-          <tbody>
-            {results.map(r => (
-              <tr key={r.id}>
-                <td>{r.start}</td>
-                <td>{r.end}</td>
-                <td>{r.date}</td>
-                <td>{r.seats}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+    <div>
+      <h1>Search Rides</h1>
+      <input
+        type="text"
+        placeholder="Start"
+        value={start}
+        onChange={(e) => setStart(e.target.value)}
+      />
+      <input
+        type="text"
+        placeholder="End"
+        value={end}
+        onChange={(e) => setEnd(e.target.value)}
+      />
+      <input
+        type="date"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+      />
+      <button onClick={handleSearch}>Search</button>
+
+      <div>
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {rides.length > 0 ? (
+          rides.map((ride) => (
+            <div key={ride.id}>
+              {ride.origin} → {ride.destination} | Seats: {ride.availableSeats} | Active: {ride.active ? "Yes" : "No"}
+            </div>
+          ))
+        ) : (
+          !error && <p>No rides found</p>
+        )}
+      </div>
     </div>
   );
 }
+
+export default SearchRides;

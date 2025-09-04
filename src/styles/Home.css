@@ -1,0 +1,157 @@
+/* =====================
+   NAVBAR
+===================== */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #333;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.nav h1 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav div {
+  display: flex;
+  gap: 15px;
+}
+
+.nav .button {
+  padding: 8px 16px;
+  border: 2px solid #fff;
+  background: transparent;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav .button:hover {
+  background: #e65c00;
+  border-color: #e65c00;
+}
+
+/* =====================
+   HOME CONTENT
+===================== */
+.home-container {
+  text-align: center;
+  padding: 80px 20px; /* push below navbar */
+  margin-top: 80px;
+  transition: filter 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.home-container h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.home-container p {
+  font-size: 18px;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Blur effect when form opens */
+.home.show-blur .home-container {
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
+/* =====================
+   LOGIN / REGISTER FORMS
+===================== */
+.form_container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;               
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4); /* dim background */
+  z-index: 1000;
+}
+
+.form {
+  position: relative;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: slideIn 0.3s ease;
+}
+
+.form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.input_box {
+  margin-bottom: 15px;
+}
+
+.input_box input,
+.input_box select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #e65c00;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form button:hover {
+  background: #cc5200;
+}
+
+/* Close button */
+.form_close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
